@@ -5,8 +5,7 @@
  * @type {PrettierConfig & SortImportsConfig}
  */
 const prettierConfig = {
-    // @prettier/plugin-oxc must come before @ianvs/prettier-plugin-sort-imports
-    plugins: ['@prettier/plugin-oxc', '@ianvs/prettier-plugin-sort-imports'],
+    plugins: ['@ianvs/prettier-plugin-sort-imports'],
     // Code style
     semi: true,
     tabWidth: 4,
