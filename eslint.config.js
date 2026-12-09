@@ -2,26 +2,25 @@ import eslintReact from '@eslint-react/eslint-plugin';
 import eslint from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginReactHooks from 'eslint-plugin-react-hooks';
-import tseslint from 'typescript-eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 import errors from './eslint/errors.js';
 import style from './eslint/style.js';
 import typescript from './eslint/typescript.js';
 
-export default tseslint.config(
+export default defineConfig(
     eslint.configs.recommended,
-    ...typescript,
-    ...errors,
-    ...style,
+    typescript,
+    errors,
+    style,
     eslintConfigPrettier,
     {
         files: ['**/*.ts', '**/*.tsx'],
-        ...eslintReact.configs['recommended-type-checked']
-    },
-    eslintPluginReactHooks.configs.flat.recommended,
-    {
-        // Covered by eslint-plugin-react-hooks
+        extends: [eslintReact.configs['recommended-type-checked']],
         rules: {
+            '@eslint-react/no-missing-component-display-name': 'error',
+            '@eslint-react/dom-no-unsafe-target-blank': 'error',
+            // Covered by eslint-plugin-react-hooks
             '@eslint-react/error-boundaries': 'off',
             '@eslint-react/exhaustive-deps': 'off',
             '@eslint-react/purity': 'off',
@@ -33,16 +32,15 @@ export default tseslint.config(
             '@eslint-react/use-memo': 'off'
         }
     },
-    {
-        ignores: [
-            '**/.idea/',
-            '**/node_modules/',
-            '**/dist*/',
-            '**/build/',
-            '**/.vscode/',
-            '**/.cache/',
-            '**/prettier.config.js',
-            '**/eslint.config.js'
-        ]
-    }
+    eslintPluginReactHooks.configs.flat.recommended,
+    globalIgnores([
+        '**/.idea/',
+        '**/node_modules/',
+        '**/dist*/',
+        '**/build/',
+        '**/.vscode/',
+        '**/.cache/',
+        '**/prettier.config.js',
+        '**/eslint.config.js'
+    ])
 );
