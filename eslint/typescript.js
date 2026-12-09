@@ -1,13 +1,11 @@
 // @ts-check
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(...tseslint.configs.recommended, {
+export default defineConfig({
     files: ['**/*.ts', '**/*.tsx'],
-    plugins: {
-        '@typescript-eslint': tseslint.plugin
-    },
+    extends: [tseslint.configs.recommended],
     languageOptions: {
-        parser: tseslint.parser,
         parserOptions: {
             projectService: true,
             ecmaVersion: 'latest',
