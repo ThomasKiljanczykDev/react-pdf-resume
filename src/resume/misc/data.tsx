@@ -81,7 +81,10 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
             'Building custom web applications and APIs using .NET, TypeScript/JavaScript, and React',
             'Delivering end-to-end, from requirements to deployment and maintenance'
         ]
-    },
+    }
+];
+
+const earlierExperienceData: DetailedExperienceEntryProps[] = [
     {
         company: 'Capgemini',
         position: 'Full Stack Software Engineer (.Net)',
@@ -320,7 +323,7 @@ interface HeaderData {
 const headerData: HeaderData = {
     name: 'Tomasz Kiljanczyk',
     summary:
-        'Full-stack (.NET, React/TypeScript) and Android (Kotlin, Compose) developer, building with AI agents. 7 years in IT, ~6 as a full-stack developer.'
+        'Full-stack (.NET, React/TypeScript) and Android (Kotlin, Compose) developer, building with AI agents. 7+ years in IT.'
 };
 
 interface FooterData {
@@ -334,6 +337,7 @@ const footerData: FooterData = {
 export {
     educationData,
     detailedExperienceData,
+    earlierExperienceData,
     skillsData,
     languagesData,
     detailedProjectsData,

@@ -4,6 +4,7 @@ import Contact from '@/resume/Contact';
 import DetailedExperience from '@/resume/DetailedExperience';
 import Footer from '@/resume/Footer';
 import Languages from '@/resume/Languages';
+import { detailedExperienceData } from '@/resume/misc/data';
 
 import '@/resume/misc/fonts';
 
@@ -44,7 +45,7 @@ export default function SummaryPage(props: PageProps) {
             <View style={styles.container}>
                 <View style={styles.leftColumn}>
                     <Header />
-                    <DetailedExperience />
+                    <DetailedExperience title="Experience" entries={detailedExperienceData} />
                 </View>
                 <View style={styles.rightColumn}>
                     <Contact />
