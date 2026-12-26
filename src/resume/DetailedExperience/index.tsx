@@ -6,6 +6,7 @@ function DetailedExperience() {
     return (
         <Section
             title="Experience"
+            gap={6}
             items={detailedExperienceData}
             renderItem={entry => (
                 <DetailedExperienceEntry key={entry.company + entry.position} {...entry} />

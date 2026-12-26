@@ -8,7 +8,7 @@ function Skills() {
     return (
         <View
             style={{
-                gap: 10
+                gap: 6
             }}
         >
             <Title>Skills</Title>
