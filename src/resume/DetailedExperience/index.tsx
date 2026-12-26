@@ -1,12 +1,18 @@
 import Section from '@/resume/components/Section';
-import DetailedExperienceEntry from '@/resume/DetailedExperience/DetailedExperienceEntry';
-import { detailedExperienceData } from '@/resume/misc/data';
+import DetailedExperienceEntry, {
+    type DetailedExperienceEntryProps
+} from '@/resume/DetailedExperience/DetailedExperienceEntry';
 
-function DetailedExperience() {
+interface DetailedExperienceProps {
+    title: string;
+    entries: DetailedExperienceEntryProps[];
+}
+
+function DetailedExperience(props: DetailedExperienceProps) {
     return (
         <Section
-            title="Experience"
-            items={detailedExperienceData}
+            title={props.title}
+            items={props.entries}
             renderItem={entry => (
                 <DetailedExperienceEntry key={entry.company + entry.position} {...entry} />
             )}

@@ -36,9 +36,12 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         employment: 'full-time',
         date: '12/2025 - Present',
         details: [
-            'Migrating a legacy .NET Framework and Angular application to .NET 10 and React microfrontends as part of a Cloud Native Transformation, moving from a lift-and-shift cloud deployment to scalable, cloud-native services',
-            'Driving code quality in an AI-assisted workflow through code reviews, documentation, and agent guidelines (AGENTS.md)',
-            'Building robust .NET backends and polished, animated React frontends'
+            'Migrating a legacy .NET Framework and Angular app to .NET 10 and React microfrontends, turning a lift-and-shift deployment into scalable, cloud-native services',
+            'Halved pull request CI time (.NET: 12-13 to 6 min, similar on frontend) through NuGet and build caching, test sharding and pipeline decomposition',
+            'Sped up AI agent commit loops with pnpm v12 and a TypeScript 6 + 7 setup, cutting git hooks from 4s to 2s',
+            'Championing code quality: zero-warning lint, type and analyzer rules, strict nullability, documented guidelines for developers and AI agents, and DDD adoption',
+            'Built an agent skill (backed by deterministic scripts) that implements design prototypes in production code, saving an estimated 2-3 days each',
+            'Helping design AI software factory processes that reduce manual input in code generation'
         ]
     },
     {
@@ -48,8 +51,10 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         employment: 'part-time',
         date: '12/2025 - Present',
         details: [
-            'Developed and maintained .NET and React applications; drove AWS infrastructure improvements and cost optimization',
-            'Migrated a production database from RDS SQL Server to Aurora PostgreSQL, cutting costs by over 60% while eliminating a storage I/O bottleneck and improving compute performance through Serverless autoscaling'
+            'Developing and maintaining .NET and React applications with heavy use of AI code generation; driving AWS infrastructure improvements',
+            'Migrated a database from RDS SQL Server to Aurora PostgreSQL after a 3-month schema cleanup, cutting monthly database costs from $1,600 to $600 and resolving performance bottlenecks with serverless scaling',
+            'Built a custom migrator with AI after AWS DMS proved unreliable: much faster, resilient and richly logged for rehearsals; the one-off cutover ran flawlessly',
+            'Secured a client application by moving hardcoded secrets and secrets stored in environment variables to AWS Secrets Manager'
         ]
     },
     {
@@ -59,9 +64,9 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         employment: 'full-time',
         date: '07/2023 - 11/2025',
         details: [
-            "Led engineering on an AWS-based .NET and React project, coordinating delivery with the client's other subcontractors",
+            'Led engineering on an AWS .NET/React project, coordinating with other subcontractors',
             'Migrated multiple .NET Framework applications to .NET 8',
-            'Improved application observability by integrating Datadog via OpenTelemetry across a .NET/React stack',
+            'Improved observability by integrating Datadog via OpenTelemetry in a .NET/React stack',
             'Built Node.js projects, including AWS Lambda-based APIs and Chrome extensions',
             'Interviewed and assessed engineering candidates in the technical stage of recruitment'
         ]
@@ -73,10 +78,13 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         employment: 'part-time',
         date: '10/2024 - Present',
         details: [
-            'Build custom web applications and APIs for clients using .NET, TypeScript/JavaScript, and React',
-            'Deliver end-to-end: requirements, architecture, implementation, deployment, and maintenance'
+            'Building custom web applications and APIs using .NET, TypeScript/JavaScript, and React',
+            'Delivering end-to-end, from requirements to deployment and maintenance'
         ]
-    },
+    }
+];
+
+const earlierExperienceData: DetailedExperienceEntryProps[] = [
     {
         company: 'Capgemini',
         position: 'Full Stack Software Engineer (.Net)',
@@ -109,7 +117,7 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         date: '10/2019 - 12/2020',
         details: [
             'Developed regression test automation in Groovy and Geb for the kdprevent software',
-            'Reworked and maintained a test automation framework for an Azure-based project in .NET (C#) and Python'
+            'Reworked a .NET/Python test automation framework for an Azure-based project'
         ]
     },
     {
@@ -120,7 +128,7 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         date: '07/2019 - 09/2019',
         details: [
             'Developed regression test automation in Groovy and Geb for the kdprevent software',
-            'Created a Java and Selenium test automation framework as a contractor for a business client'
+            'Built a Java and Selenium test automation framework for a business client'
         ]
     }
 ];
@@ -129,13 +137,13 @@ const skillsData: SkillEntryProps[] = [
     {
         name: '.Net',
         skills: [
+            'C#',
             'ASP.NET Core',
             'ABP.IO',
             'Entity Framework Core',
             'Hangfire',
             'OpenTelemetry',
             'SignalR',
-            'AutoMapper',
             'Playwright'
         ]
     },
@@ -147,13 +155,19 @@ const skillsData: SkillEntryProps[] = [
             'NestJS',
             'Vite',
             'Redux',
-            'DevExtreme',
-            'Tanstack',
+            'TanStack',
             'Electron.js',
             'ESLint',
-            'Prettier',
-            'Yarn Workspaces'
+            'pnpm'
         ]
+    },
+    {
+        name: 'Android',
+        skills: ['Kotlin', 'Jetpack Compose', 'Coroutines', 'Hilt', 'Room']
+    },
+    {
+        name: 'AI Engineering',
+        skills: ['Claude Code', 'Agent Skills', 'MCP', 'Agent Guardrails']
     },
     {
         name: 'Databases',
@@ -172,16 +186,14 @@ const skillsData: SkillEntryProps[] = [
             'EC2',
             'IAM',
             'Code Deploy',
-            'CDK'
+            'CDK',
+            'Aurora',
+            'Secrets Manager'
         ]
     },
     {
         name: 'Tools and Software',
-        skills: ['JetBrains IDEs', 'Visual Studio 2022', 'Docker', 'Git', 'SSMS', 'Datadog']
-    },
-    {
-        name: 'Other',
-        skills: ['Kotlin', 'Android', 'AI-Assisted Coding']
+        skills: ['JetBrains IDEs', 'GitHub Actions', 'CI/CD', 'Docker', 'Datadog']
     }
 ];
 
@@ -310,7 +322,8 @@ interface HeaderData {
 
 const headerData: HeaderData = {
     name: 'Tomasz Kiljanczyk',
-    summary: '7 years in IT, ~6 as a full-stack developer.'
+    summary:
+        'Full-stack (.NET, React/TypeScript) and Android (Kotlin, Compose) developer, building with AI agents. 7+ years in IT.'
 };
 
 interface FooterData {
@@ -324,6 +337,7 @@ const footerData: FooterData = {
 export {
     educationData,
     detailedExperienceData,
+    earlierExperienceData,
     skillsData,
     languagesData,
     detailedProjectsData,

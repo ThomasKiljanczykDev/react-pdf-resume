@@ -1,8 +1,10 @@
 import { Page, StyleSheet, View, type PageProps } from '@react-pdf/renderer';
 
+import DetailedExperience from '@/resume/DetailedExperience';
 import DetailedProjects from '@/resume/DetailedProjects';
 import Education from '@/resume/Education';
 import Footer from '@/resume/Footer';
+import { earlierExperienceData } from '@/resume/misc/data';
 
 import '@/resume/misc/fonts';
 
@@ -30,6 +32,7 @@ export default function DetailsPage(props: PageProps) {
     return (
         <Page {...props} style={styles.page}>
             <View style={styles.container}>
+                <DetailedExperience title="Earlier Experience" entries={earlierExperienceData} />
                 <DetailedProjects />
                 <OpenSource />
                 <Education />
