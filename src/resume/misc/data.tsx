@@ -36,7 +36,7 @@ const detailedExperienceData: DetailedExperienceEntryProps[] = [
         employment: 'full-time',
         date: '12/2025 - Present',
         details: [
-            'Migrating a legacy .NET Framework and Angular app to .NET 10 and React microfrontends, turning a lift-and-shift deployment into scalable, cloud-native services',
+            'Migrating a legacy .NET Framework and Angular app to .NET 10 and React microfrontends, turning a lift-and-shift deployment into scalable, cloud-native services on Azure',
             'Halved pull request CI time (.NET: 12-13 to 6 min, similar on frontend) through NuGet and build caching, test sharding and pipeline decomposition',
             'Sped up AI agent commit loops with pnpm v12 and a TypeScript 6 + 7 setup, cutting git hooks from 4s to 2s',
             'Championing code quality: zero-warning lint, type and analyzer rules, strict nullability, documented guidelines for developers and AI agents, and DDD adoption',
@@ -227,13 +227,6 @@ interface DetailedProjectDataEntry {
 
 const detailedProjectsData: DetailedProjectDataEntry[] = [
     {
-        name: 'Device-Manager-for-BleBox',
-        link: 'https://github.com/ThomasKiljanczykDev/Device-Manager-for-BleBox',
-        date: '05/2026',
-        description:
-            'Tauri desktop app to configure BleBox smart-home action triggers; React/TypeScript UI, Rust backend, mDNS device discovery.'
-    },
-    {
         name: 'Chrome-Extension-Boilerplate-React-Vite',
         link: chromeBoilerplateLink,
         date: '03/2024 - Present',
@@ -246,8 +239,8 @@ const detailedProjectsData: DetailedProjectDataEntry[] = [
         date: '10/2020 - Present',
         description: (
             <>
-                Android app casting song lyrics to TVs via Google Cast for churches; Kotlin,
-                Compose, Hilt, Room, JS Cast receiver. Available on{' '}
+                Casts lyrics and chords to TVs via Google Cast; Kotlin, Compose, Wear OS, React web
+                editor, serverless AWS. Available on{' '}
                 <Link
                     style={linkStyle}
                     src="https://play.google.com/store/apps/details?id=dev.thomas_kiljanczyk.lyriccast"
